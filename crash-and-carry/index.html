@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crash &amp; Carry: join the waitlist</title>
+<meta name="description" content="A physics delivery game where every crate rides on your truck for real. Coming soon to Google Play. Join the waitlist and the beta.">
+<meta name="theme-color" content="#1e2834">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Crash &amp; Carry: join the waitlist">
+<meta property="og:description" content="Stack the load, drive wild roads, deliver every crate. Coming soon to Google Play.">
+<meta property="og:image" content="https://ashfaaq29.github.io/crash-and-carry/media/share.jpg">
+<meta property="og:url" content="https://ashfaaq29.github.io/crash-and-carry/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="media/favicon.png">
+<link rel="apple-touch-icon" href="media/apple-touch-icon.png">
+<link rel="preload" href="fonts/Nunito-900.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+  @font-face { font-family: "Nunito"; font-weight: 900; font-display: swap; src: url("fonts/Nunito-900.ttf") format("truetype"); }
+  @font-face { font-family: "Nunito"; font-weight: 800; font-display: swap; src: url("fonts/Nunito-800.ttf") format("truetype"); }
+
+  :root {
+    --ink: #1e2834;
+    --ink-2: #2a3848;
+    --cream: #fff9ec;
+    --cream-2: #f3ead6;
+    --mustard: #f0b038;
+    --mustard-lip: #b0781e;
+    --coral: #e96048;
+    --crate: #d6985c;
+    --muted: #b9c3cf;
+    --text: #24303c;
+    --gutter: 16px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--ink); color: var(--cream); font: 800 17px/1.5 "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif; overflow-x: hidden; }
+  a { color: inherit; }
+  img, video { display: block; max-width: 100%; }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; padding: 28px var(--gutter) 40px; overflow: hidden; }
+  .hero::before {
+    /* a warm glow behind the phone, and the road's dashes running off the corner */
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(60% 45% at 70% 55%, rgba(240,176,56,.18), transparent 70%),
+      repeating-linear-gradient(-32deg, transparent 0 46px, rgba(255,249,236,.035) 46px 58px);
+  }
+  .hero-inner { position: relative; max-width: 1048px; margin: 0 auto; display: grid; gap: 28px; align-items: center; }
+  @media (min-width: 860px) { .hero-inner { grid-template-columns: 1.1fr .9fr; gap: 56px; } .hero { padding-top: 56px; padding-bottom: 72px; } }
+
+  .chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border-radius: 999px; background: rgba(255,249,236,.08); color: var(--muted); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
+  .chip img { width: 28px; height: 28px; border-radius: 8px; }
+
+  .logo { margin: 14px 0 6px; font-weight: 900; font-size: clamp(46px, 13vw, 92px); line-height: .95; letter-spacing: -.01em; text-shadow: 0 6px 0 rgba(0,0,0,.35); }
+  .logo .amp { color: var(--mustard); }
+  .crate { display: inline-block; width: .62em; height: .62em; margin-left: .12em; vertical-align: -.02em; transform: rotate(-10deg); border: .07em solid var(--ink); border-radius: .06em; background: linear-gradient(90deg, transparent 42%, var(--coral) 42% 58%, transparent 58%), linear-gradient(transparent 32%, rgba(0,0,0,.18) 32% 35%, transparent 35% 65%, rgba(0,0,0,.18) 65% 68%, transparent 68%), var(--crate); box-shadow: 0 .08em 0 rgba(0,0,0,.35); }
+  .slogan { margin: 0 0 14px; color: var(--mustard); font-weight: 900; font-size: clamp(20px, 5.4vw, 28px); line-height: 1.2; }
+  .lede { margin: 0 0 22px; max-width: 34em; color: var(--muted); font-size: 17px; }
+
+  /* ---------- the form ---------- */
+  .card { background: var(--cream); color: var(--text); border: 3px solid var(--ink); border-radius: 22px; padding: 18px; box-shadow: 0 8px 0 rgba(0,0,0,.3); max-width: 480px; }
+  .card h2 { margin: 0 0 12px; font-weight: 900; font-size: 22px; color: var(--ink); }
+  .field { display: flex; flex-direction: column; gap: 10px; }
+  .field input[type=email] { width: 100%; font: inherit; font-size: 18px; padding: 14px 16px; border: 3px solid var(--ink); border-radius: 16px; background: #fff; color: var(--ink); }
+  .field input[type=email]:focus { outline: 3px solid var(--mustard); outline-offset: 2px; }
+  .check { display: flex; gap: 10px; align-items: flex-start; margin-top: 12px; font-size: 15px; line-height: 1.35; cursor: pointer; }
+  .check input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--ink); }
+  .check small { display: block; color: #6b7783; font-size: 13px; font-weight: 800; }
+  .btn { display: inline-flex; justify-content: center; align-items: center; gap: 8px; width: 100%; margin-top: 16px; padding: 14px 20px; border: 3px solid var(--ink); border-radius: 999px; background: var(--mustard); color: var(--ink); font: 900 clamp(17px, 5.2vw, 20px)/1 "Nunito", sans-serif; letter-spacing: .02em; white-space: nowrap; text-decoration: none; cursor: pointer; box-shadow: 0 6px 0 var(--mustard-lip); transition: transform .06s, box-shadow .06s; }
+  .btn:hover { filter: brightness(1.04); }
+  .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--mustard-lip); }
+  .btn:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
+  .btn[disabled] { opacity: .65; cursor: progress; }
+  .btn.alt { background: var(--cream); box-shadow: 0 6px 0 var(--cream-2); }
+  .fine { margin: 12px 0 0; color: #6b7783; font-size: 13px; }
+  .fine a { color: var(--ink); }
+  .msg { margin: 10px 0 0; font-size: 14px; color: var(--coral); min-height: 1em; }
+
+  .done h2 { font-size: 26px; }
+  .steps { margin: 6px 0 0; padding: 0; list-style: none; counter-reset: s; }
+  .steps li { counter-increment: s; position: relative; padding-left: 40px; margin-top: 14px; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--cream); font-weight: 900; display: grid; place-items: center; font-size: 15px; }
+  .steps .btn { margin-top: 8px; font-size: 17px; padding: 11px 16px; }
+
+  /* ---------- the phone ---------- */
+  .phone { position: relative; justify-self: center; width: min(78vw, 330px); aspect-ratio: 9 / 16; border: 10px solid #0d131b; border-radius: 40px; background: #0d131b; box-shadow: 0 30px 60px rgba(0,0,0,.45), 0 0 0 2px rgba(255,249,236,.08); overflow: hidden; }
+  .phone video { width: 100%; height: 100%; object-fit: cover; border-radius: 30px; }
+  .sound { position: absolute; right: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border: 2px solid var(--ink); border-radius: 999px; background: var(--cream); color: var(--ink); font: 900 13px/1 "Nunito", sans-serif; cursor: pointer; box-shadow: 0 3px 0 rgba(0,0,0,.35); }
+  .sound svg { width: 16px; height: 16px; }
+
+  /* ---------- screenshots ---------- */
+  .shots { background: var(--cream); color: var(--text); padding: 44px 0 48px; }
+  .shots h2, .faq h2 { max-width: 1080px; margin: 0 auto 20px; padding: 0 var(--gutter); font-weight: 900; font-size: clamp(26px, 6vw, 38px); line-height: 1.1; color: var(--ink); }
+  .strip { display: grid; grid-auto-flow: column; grid-auto-columns: 62%; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px var(--gutter) 14px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .strip::-webkit-scrollbar { display: none; }
+  .strip img { width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border: 3px solid var(--ink); border-radius: 22px; scroll-snap-align: center; box-shadow: 0 6px 0 rgba(30,40,52,.18); }
+  @media (min-width: 860px) { .strip { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); max-width: 1080px; margin: 0 auto; overflow: visible; } }
+
+  /* ---------- FAQ ---------- */
+  .faq { background: var(--cream-2); color: var(--text); padding: 44px 0 52px; }
+  .qa { max-width: 1080px; margin: 0 auto; padding: 0 var(--gutter); display: grid; gap: 12px; }
+  @media (min-width: 860px) { .qa { grid-template-columns: 1fr 1fr; } }
+  .qa div { background: var(--cream); border: 3px solid var(--ink); border-radius: 18px; padding: 16px 18px; }
+  .qa h3 { margin: 0 0 4px; font-weight: 900; font-size: 18px; color: var(--ink); }
+  .qa p { margin: 0; font-size: 16px; }
+  .again { max-width: 1080px; margin: 26px auto 0; padding: 0 var(--gutter); }
+  .again .btn { width: auto; }
+
+  footer { padding: 26px var(--gutter) calc(26px + env(safe-area-inset-bottom)); color: var(--muted); font-size: 14px; text-align: center; }
+  footer a { color: var(--cream); }
+
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+  [hidden] { display: none !important; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="chip"><img src="media/icon-192.png" alt="" width="28" height="28">Coming soon to Google Play</span>
+      <h1 class="logo">CRASH <span class="amp">&amp;</span> CARRY<span class="crate" aria-hidden="true"></span></h1>
+      <p class="slogan">Deliver the odd. Survive the road.</p>
+      <p class="lede">A physics delivery game where every crate rides on your truck for real. Take a bump too fast and the load goes flying.</p>
+
+      <div class="card" id="join">
+        <form id="form" novalidate>
+          <h2>Join the waitlist</h2>
+          <div class="field">
+            <label for="email" class="sr">Your email</label>
+            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required>
+          </div>
+          <label class="check"><input type="checkbox" id="beta" name="beta" checked>
+            <span>Let me test the Android beta early<small>Play it on Google Play before launch.</small></span></label>
+          <label class="check"><input type="checkbox" id="age" name="age" required>
+            <span>I'm 13 or older</span></label>
+          <button class="btn" id="submit" type="submit">JOIN THE WAITLIST</button>
+          <p class="msg" id="msg" role="alert"></p>
+          <p class="fine">One email when it launches, plus the beta invite if you ticked it. No spam, ever. <a href="privacy.html">Privacy</a></p>
+        </form>
+
+        <div class="done" id="done" hidden>
+          <h2>You're on the list!</h2>
+          <p id="doneText">We'll email you on launch day.</p>
+          <ol class="steps" id="betaSteps" hidden>
+            <li>Join the testers group with the Google account on your phone.
+              <a class="btn" id="groupLink" href="#" target="_blank" rel="noopener">JOIN THE TESTERS</a></li>
+            <li>Then opt in on Google Play and install the beta.
+              <a class="btn alt" id="optinLink" href="#" target="_blank" rel="noopener">OPEN THE BETA</a></li>
+          </ol>
+          <button class="btn alt" id="share" type="button">TELL A FRIEND</button>
+          <p class="msg" id="shareMsg" role="status" style="color:#4a7a3a"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="phone">
+      <video id="trailer" src="media/trailer.mp4" poster="media/poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Crash & Carry trailer: the boxes fly off a drifting pickup, a bridge collapses, nitro explodes, the garage, two trucks carrying a water tank, a cozy cab in the rain"></video>
+      <button class="sound" id="sound" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path id="waves" d="M16 9a5 5 0 0 1 0 6M19 6a9 9 0 0 1 0 12" opacity=".3"/></svg>
+        <span id="soundLabel">Sound on</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="shots" aria-labelledby="shots-h">
+  <h2 id="shots-h">Load it up. Strap it down. Get it there in one piece.</h2>
+  <div class="strip">
+    <img src="media/shot_stack.jpg" width="540" height="960" loading="lazy" alt="Stack it. Don't drop it: a pickup on a dirt road with a stack of crates on the back.">
+    <img src="media/shot_trucks.jpg" width="540" height="960" loading="lazy" alt="17 trucks to build: the garage with a buggy on the turntable.">
+    <img src="media/shot_parts.jpg" width="540" height="960" loading="lazy" alt="Parts that really work: the workshop with a snow plough, lift kit and skid plate.">
+    <img src="media/shot_brace.jpg" width="540" height="960" loading="lazy" alt="Brace! Save the load: two trucks carrying one load together with a friend.">
+  </div>
+</section>
+
+<section class="faq" aria-labelledby="faq-h">
+  <h2 id="faq-h">Good questions</h2>
+  <div class="qa">
+    <div><h3>When does it come out?</h3><p>Soon. The waitlist hears the date first, and beta testers play before everyone else.</p></div>
+    <div><h3>Which phones?</h3><p>Android first, on Google Play.</p></div>
+    <div><h3>Is it free?</h3><p>Free to download. No energy timers, no loot boxes, and ads only when you choose to watch one.</p></div>
+    <div><h3>Can I play with a friend?</h3><p>Yes. Race them to the dock, or carry one giant load between your two trucks. Brace!</p></div>
+    <div><h3>What's the beta?</h3><p>An early version on Google Play. Tick the box when you join and you'll get the link. Use the Google account that's on your phone.</p></div>
+    <div><h3>What do you do with my email?</h3><p>Only tell you about the launch and the beta. Ask and we'll delete it. <a href="privacy.html">Privacy policy</a></p></div>
+  </div>
+  <div class="again"><a class="btn" href="#join">JOIN THE WAITLIST</a></div>
+</section>
+
+<footer>
+  <p>&copy; 2026 Crash &amp; Carry &middot; <a href="privacy.html">Privacy policy</a></p>
+</footer>
+
+<script>
+/* ======================================================================
+   SET UP (see README.md): paste your Google Form's details here.
+   ====================================================================== */
+const CONFIG = {
+  // From the form's "Get pre-filled link": docs.google.com/forms/d/e/<FORM ID>/viewform?...
+  formId: "",
+  // The entry numbers of its three short-answer questions, from the same pre-filled link.
+  emailEntry: "entry.0000000000",
+  betaEntry: "entry.0000000000",
+  sourceEntry: "entry.0000000000",
+  // The beta: your Google Group (closed test's tester list) and the Play opt-in link from Play Console.
+  betaGroupUrl: "",
+  betaOptInUrl: "",
+  // The address to share.
+  siteUrl: "https://ashfaaq29.github.io/crash-and-carry/",
+};
+
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const form = $("form"), msg = $("msg"), submit = $("submit");
+  // Where the visitor came from: ?ref=tiktok, ?ref=ig, ?ref=yt in each platform's bio link.
+  const params = new URLSearchParams(location.search);
+  const source = (params.get("ref") || params.get("utm_source") || document.referrer.replace(/^https?:\/\/([^/]+).*/, "$1") || "direct").slice(0, 60);
+
+  function store(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }
+  function load(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+
+  function showDone(beta) {
+    form.hidden = true;
+    $("done").hidden = false;
+    const hasBeta = beta && CONFIG.betaGroupUrl;
+    $("betaSteps").hidden = !hasBeta;
+    if (hasBeta) {
+      $("groupLink").href = CONFIG.betaGroupUrl;
+      if (CONFIG.betaOptInUrl) $("optinLink").href = CONFIG.betaOptInUrl; else $("optinLink").parentElement.hidden = true;
+      $("doneText").textContent = "Two quick steps and you're in the beta:";
+    } else {
+      $("doneText").textContent = beta ? "We'll email you the beta invite, then the launch date." : "We'll email you on launch day.";
+    }
+  }
+
+  const joined = load("cc_joined");
+  if (joined) showDone(joined === "beta");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    msg.textContent = "";
+    const email = $("email").value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = "That email doesn't look right."; $("email").focus(); return; }
+    if (!$("age").checked) { msg.textContent = "You need to be 13 or older to join."; return; }
+    if (!CONFIG.formId) { msg.textContent = "Signups aren't connected yet (see README: set up the Google Form)."; return; }
+    const beta = $("beta").checked;
+    const body = new URLSearchParams();
+    body.append(CONFIG.emailEntry, email);
+    body.append(CONFIG.betaEntry, beta ? "yes" : "no");
+    body.append(CONFIG.sourceEntry, source);
+    submit.disabled = true;
+    submit.textContent = "JOINING...";
+    try {
+      // Google Forms doesn't answer cross-site requests, so the reply can't be read: if it was sent, it landed.
+      await fetch("https://docs.google.com/forms/d/e/" + CONFIG.formId + "/formResponse", { method: "POST", mode: "no-cors", body });
+      store("cc_joined", beta ? "beta" : "yes");
+      showDone(beta);
+    } catch (err) {
+      msg.textContent = "Couldn't reach the list. Check your connection and try again.";
+    } finally {
+      submit.disabled = false;
+      submit.textContent = "JOIN THE WAITLIST";
+    }
+  });
+
+  $("share").addEventListener("click", async () => {
+    const data = { title: "Crash & Carry", text: "This truck game looks unhinged. Join the waitlist:", url: CONFIG.siteUrl };
+    try {
+      if (navigator.share) { await navigator.share(data); return; }
+      await navigator.clipboard.writeText(CONFIG.siteUrl);
+      $("shareMsg").textContent = "Link copied. Send it to a friend!";
+    } catch (e) { /* cancelled */ }
+  });
+
+  // The trailer: muted on autoplay (phones require it); a tap turns the game's sound on.
+  const video = $("trailer"), sound = $("sound");
+  function setSound(on) {
+    video.muted = !on;
+    sound.setAttribute("aria-pressed", on ? "true" : "false");
+    $("soundLabel").textContent = on ? "Sound off" : "Sound on";
+    $("waves").setAttribute("opacity", on ? "1" : ".3");
+    if (on) video.play().catch(() => {});
+  }
+  sound.addEventListener("click", () => setSound(video.muted));
+  video.addEventListener("click", () => setSound(video.muted));
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { video.removeAttribute("autoplay"); video.pause(); video.controls = true; }
+})();
+</script>
+</body>
+</html>
